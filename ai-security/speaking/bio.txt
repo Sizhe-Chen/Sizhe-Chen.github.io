@@ -1,0 +1,4 @@
+Sizhe Chen is a computer science Ph.D. candidate at UC Berkeley. He studies how to protect AI agents from prompt injection and how to measure whether they complete the right task. His research includes StruQ, SecAlign and SecPO.
+
+https://sizhe-chen.github.io/
+sizhe.chen@berkeley.edu

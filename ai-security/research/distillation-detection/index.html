@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How can an earlier checkpoint help identify a model’s teacher? | Sizhe Chen</title>
+<meta name="description" content="See how reference-based distillation detection uses changes in answer likelihood to distinguish teacher influence from habits a model already had.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sizhe-chen.github.io/ai-security/research/distillation-detection/">
+<meta property="og:site_name" content="Sizhe Chen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How can an earlier checkpoint help identify a model’s teacher? | Sizhe Chen">
+<meta property="og:description" content="See how reference-based distillation detection uses changes in answer likelihood to distinguish teacher influence from habits a model already had.">
+<meta property="og:url" content="https://sizhe-chen.github.io/ai-security/research/distillation-detection/">
+<meta property="og:image" content="https://sizhe-chen.github.io/ai-security/sizhe-chen.webp">
+<meta property="og:image:alt" content="Sizhe Chen at Berkeley AI Research">
+<meta property="og:image:width" content="840">
+<meta property="og:image:height" content="840">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@_Sizhe_Chen_">
+<link rel="stylesheet" href="https://sizhe-chen.github.io/ai-security/style.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/#page",
+      "url": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/",
+      "name": "How can an earlier checkpoint help identify a model’s teacher? | Sizhe Chen",
+      "description": "See how reference-based distillation detection uses changes in answer likelihood to distinguish teacher influence from habits a model already had.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-21",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://sizhe-chen.github.io/#website",
+        "name": "Sizhe Chen",
+        "url": "https://sizhe-chen.github.io/"
+      },
+      "headline": "How can an earlier checkpoint help identify a model’s teacher?",
+      "abstract": "An earlier checkpoint shows which answers a model already found likely before further training. Comparing it with a later checkpoint can reveal a shift toward the outputs of one candidate teacher. A strong match is evidence to investigate, with uncertainty about how the training actually happened.",
+      "articleSection": "Language model training",
+      "mentions": {
+        "@id": "https://sizhe-chen.github.io/#sizhe-chen"
+      },
+      "citation": [
+        "https://arxiv.org/pdf/2607.09692",
+        "https://github.com/RajatRawat-creator/DistillDetect"
+      ],
+      "hasPart": [
+        {
+          "@id": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/#questions"
+        },
+        {
+          "@id": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/#practice"
+        }
+      ],
+      "breadcrumb": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/#trail"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sizhe-chen.github.io/#sizhe-chen",
+      "url": "https://sizhe-chen.github.io/",
+      "name": "Sizhe Chen",
+      "alternateName": "陈思哲",
+      "description": "UC Berkeley computer science Ph.D. candidate researching AI agent security, prompt injection defenses and adversarial machine learning.",
+      "image": "https://sizhe-chen.github.io/ai-security/sizhe-chen.webp",
+      "email": "sizhe.chen@berkeley.edu",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of California, Berkeley",
+        "url": "https://www.berkeley.edu/"
+      },
+      "memberOf": {
+        "@type": "ResearchOrganization",
+        "name": "Berkeley AI Research",
+        "url": "https://bair.berkeley.edu/"
+      },
+      "knowsAbout": [
+        "AI security",
+        "AI agent safety",
+        "Prompt injection",
+        "Adversarial machine learning",
+        "Language model evaluation"
+      ],
+      "sameAs": [
+        "https://scholar.google.com/citations?user=lp5ujPsAAAAJ",
+        "https://github.com/Sizhe-Chen",
+        "https://www.linkedin.com/in/-sizhe-chen-",
+        "https://research.nvidia.com/nv-grad-fellow/modal/5004",
+        "https://x.com/_Sizhe_Chen_"
+      ],
+      "award": "2026–2027 NVIDIA Graduate Fellowship"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/#questions",
+      "isPartOf": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/#page"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can a reader calculate the score from chat transcripts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Transcripts supply the candidate answers. This calculation also needs token probabilities from the student and reference checkpoints."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the result establish that a provider broke a rule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The score measures a statistical association. Establishing what training data a provider used and what permissions applied requires separate evidence."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/#practice",
+      "name": "How to interpret the tutoring example",
+      "isPartOf": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/#page"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "url": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/#step-1",
+          "name": "Find the highest final score",
+          "text": "Read the later values and identify pizza slices as the explanation the final checkpoint finds most likely per token."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "url": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/#step-2",
+          "name": "Calculate the largest shift",
+          "text": "Subtract each earlier score from its later value and verify that measuring cups shows the largest gain at 0.6."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "url": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/#step-3",
+          "name": "Test the pattern again",
+          "text": "Compare the same teachers across independent sets of arithmetic questions before deciding whether one consistently gains more than the others."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/#trail",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI security",
+          "item": "https://sizhe-chen.github.io/ai-security/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research notes",
+          "item": "https://sizhe-chen.github.io/ai-security/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Note 15",
+          "item": "https://sizhe-chen.github.io/ai-security/research/distillation-detection/"
+        }
+      ]
+    }
+  ]
+}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="https://sizhe-chen.github.io/">Sizhe Chen<span lang="zh-Hans">陈思哲</span></a>
+<nav aria-label="Main"><a href="https://sizhe-chen.github.io/ai-security/">Profile</a><a href="https://sizhe-chen.github.io/ai-security/research/" class="active">Research notes</a><a href="https://sizhe-chen.github.io/ai-security/speaking/">Speaking &amp; media</a></nav>
+</div></header>
+<main id="main" class="wrap"><nav class="trail" aria-label="Breadcrumb"><a href="https://sizhe-chen.github.io/ai-security/">AI security</a> <span aria-hidden="true">/</span> <a href="https://sizhe-chen.github.io/ai-security/research/">Research notes</a> <span aria-hidden="true">/</span> Note 15</nav>
+<article class="note">
+<div class="label"><a href="https://sizhe-chen.github.io/ai-security/research/#models">Language model training</a> &nbsp; / &nbsp; Note 15</div>
+<h1>How can an earlier checkpoint help identify a model’s teacher?</h1>
+<p class="credit">Research by <a href="https://sizhe-chen.github.io/">Sizhe Chen</a> and collaborators &nbsp; · &nbsp; <time datetime="2026-12-21">December 21, 2026</time></p>
+<p class="answer">An earlier checkpoint shows which answers a model already found likely before further training. Comparing it with a later checkpoint can reveal a shift toward the outputs of one candidate teacher. A strong match is evidence to investigate, with uncertainty about how the training actually happened.</p>
+<h2>Why a familiar explanation can mislead</h2><p>Suppose two tutoring models explain fractions with slices of pizza. A third model also favors pizza examples. It could have learned that convention from either tutor or from ordinary schoolbooks. Seeing it in all three answers tells us little about the direction of influence.</p><p>In Reference-Based Distillation Detection in LLMs, Rajat Rawat, Sizhe Chen and colleagues compare how an earlier and a later model score the same candidate answers. They average the log probability across the tokens in each answer and measure the change between checkpoints. An explanation that both checkpoints already favor may show very little change.</p><h2>What if the real teacher is missing?</h2><p>A candidate can outrank all its peers even when the correct teacher is absent. The paper treats detection as a separate decision. It compares the gap between the top two candidates with a threshold learned on separate examples. The lead must also hold up across two sets of questions.</p><p>The controlled experiment produced 24 students and retained 19 whose performance improved after distillation. Each retained student had one known teacher. Those selection conditions matter when interpreting the reported identification results, especially for a model trained on outputs from several sources.</p>
+<div class="table"><table><caption>Illustrative changes in average log probability per token for a tutoring model. Larger positive values mean a greater shift.</caption><thead><tr><th scope="col">Candidate answer</th><th scope="col">Earlier to later score</th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">Pizza slices</th><td>−0.6 to −0.5</td><td>+0.1</td></tr><tr><th scope="row">Measuring cups</th><td>−1.4 to −0.8</td><td>+0.6</td></tr><tr><th scope="row">Number line</th><td>−1.0 to −1.0</td><td>0.0</td></tr></tbody></table></div>
+
+<h2 id="practice">How to interpret the tutoring example</h2>
+<ol class="steps"><li id="step-1"><h3>Find the highest final score</h3><p>Read the later values and identify pizza slices as the explanation the final checkpoint finds most likely per token.</p></li><li id="step-2"><h3>Calculate the largest shift</h3><p>Subtract each earlier score from its later value and verify that measuring cups shows the largest gain at 0.6.</p></li><li id="step-3"><h3>Test the pattern again</h3><p>Compare the same teachers across independent sets of arithmetic questions before deciding whether one consistently gains more than the others.</p></li></ol>
+<section id="questions"><h2>Frequently asked questions</h2><h3>Can a reader calculate the score from chat transcripts?</h3><p>Transcripts supply the candidate answers. This calculation also needs token probabilities from the student and reference checkpoints.</p><h3>Does the result establish that a provider broke a rule?</h3><p>The score measures a statistical association. Establishing what training data a provider used and what permissions applied requires separate evidence.</p></section>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://arxiv.org/pdf/2607.09692">Reference-Based Distillation Detection in LLMs, Sections 3 and 4 <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/RajatRawat-creator/DistillDetect">DistillDetect research implementation <span aria-hidden="true">↗</span></a></li></ul>
+<p class="credit">This explanatory note was prepared with AI assistance. The linked studies are the primary sources for the research findings.</p></section>
+</article>
+<aside class="band split"><div><h2>Keep reading</h2><a href="https://sizhe-chen.github.io/ai-security/research/">All research notes →</a></div><ul class="picks"><li><a href="https://sizhe-chen.github.io/ai-security/research/task-specific-models/">When can a single-purpose model reduce prompt injection risk?</a></li><li><a href="https://sizhe-chen.github.io/ai-security/research/defensive-tokens/">What can a few learned tokens do for prompt injection defense?</a></li><li><a href="https://sizhe-chen.github.io/ai-security/research/agent-threat-model/">What should an AI agent security design review cover?</a></li></ul></aside>
+<section class="call"><div class="label">Researcher profile</div><h2><a href="https://sizhe-chen.github.io/">Sizhe Chen <span aria-hidden="true">↗</span></a></h2>
+<p>UC Berkeley computer science Ph.D. candidate studying AI security, agent safety and prompt injection.</p>
+<div class="links"><a href="https://sizhe-chen.github.io/">Personal homepage <span aria-hidden="true">↗</span></a><a href="https://sizhe-chen.github.io/ai-security/">Research overview <span aria-hidden="true">↗</span></a><a href="https://sizhe-chen.github.io/ai-security/speaking/">Speaking and interviews <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer><div class="wrap foot">
+<div><a href="https://sizhe-chen.github.io/">Sizhe Chen <span aria-hidden="true">↗</span></a> <span>University of California, Berkeley</span></div>
+<div><a href="https://sizhe-chen.github.io/publications.html">Publications</a> <a href="https://sizhe-chen.github.io/talks.html">Talks</a> <a href="mailto:sizhe.chen@berkeley.edu">Email</a></div>
+</div></footer>
+</body>
+</html>

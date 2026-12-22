@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can an AI defense preserve accuracy but change confidence scores? | Sizhe Chen</title>
+<meta name="description" content="See what UniG measured about prediction scores and robustness, and why a service that acts on confidence needs to check its decision thresholds.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sizhe-chen.github.io/ai-security/research/confidence-scores/">
+<meta property="og:site_name" content="Sizhe Chen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can an AI defense preserve accuracy but change confidence scores? | Sizhe Chen">
+<meta property="og:description" content="See what UniG measured about prediction scores and robustness, and why a service that acts on confidence needs to check its decision thresholds.">
+<meta property="og:url" content="https://sizhe-chen.github.io/ai-security/research/confidence-scores/">
+<meta property="og:image" content="https://sizhe-chen.github.io/ai-security/sizhe-chen.webp">
+<meta property="og:image:alt" content="Sizhe Chen at Berkeley AI Research">
+<meta property="og:image:width" content="840">
+<meta property="og:image:height" content="840">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@_Sizhe_Chen_">
+<link rel="stylesheet" href="https://sizhe-chen.github.io/ai-security/style.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/#page",
+      "url": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/",
+      "name": "Can an AI defense preserve accuracy but change confidence scores? | Sizhe Chen",
+      "description": "See what UniG measured about prediction scores and robustness, and why a service that acts on confidence needs to check its decision thresholds.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-21",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://sizhe-chen.github.io/#website",
+        "name": "Sizhe Chen",
+        "url": "https://sizhe-chen.github.io/"
+      },
+      "headline": "Can an AI defense preserve accuracy but change confidence scores?",
+      "abstract": "Yes. Two models can predict the same class while assigning it different scores. A service that routes uncertain predictions to a person may therefore behave differently after a security update, even when its overall classification accuracy stays the same.",
+      "articleSection": "Adversarial machine learning",
+      "mentions": {
+        "@id": "https://sizhe-chen.github.io/#sizhe-chen"
+      },
+      "citation": [
+        "https://arxiv.org/pdf/2208.06228",
+        "https://github.com/snowien/UniG-pytorch",
+        "https://proceedings.mlr.press/v70/guo17a.html"
+      ],
+      "hasPart": [
+        {
+          "@id": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/#questions"
+        },
+        {
+          "@id": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/#practice"
+        }
+      ],
+      "breadcrumb": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/#trail"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sizhe-chen.github.io/#sizhe-chen",
+      "url": "https://sizhe-chen.github.io/",
+      "name": "Sizhe Chen",
+      "alternateName": "陈思哲",
+      "description": "UC Berkeley computer science Ph.D. candidate researching AI agent security, prompt injection defenses and adversarial machine learning.",
+      "image": "https://sizhe-chen.github.io/ai-security/sizhe-chen.webp",
+      "email": "sizhe.chen@berkeley.edu",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of California, Berkeley",
+        "url": "https://www.berkeley.edu/"
+      },
+      "memberOf": {
+        "@type": "ResearchOrganization",
+        "name": "Berkeley AI Research",
+        "url": "https://bair.berkeley.edu/"
+      },
+      "knowsAbout": [
+        "AI security",
+        "AI agent safety",
+        "Prompt injection",
+        "Adversarial machine learning",
+        "Language model evaluation"
+      ],
+      "sameAs": [
+        "https://scholar.google.com/citations?user=lp5ujPsAAAAJ",
+        "https://github.com/Sizhe-Chen",
+        "https://www.linkedin.com/in/-sizhe-chen-",
+        "https://research.nvidia.com/nv-grad-fellow/modal/5004",
+        "https://x.com/_Sizhe_Chen_"
+      ],
+      "award": "2026–2027 NVIDIA Graduate Fellowship"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/#questions",
+      "isPartOf": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/#page"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are logits probabilities?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Logits are raw model outputs. A classifier can transform them into probabilities, and the relationship between the two depends on all the class scores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What would reliable 90% confidence look like?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Among many comparable predictions near 90% confidence, roughly nine in ten should be correct. This agreement is called calibration."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/#practice",
+      "name": "How to check a confidence-based routing decision",
+      "isPartOf": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/#page"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "url": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/#step-1",
+          "name": "Keep paired predictions",
+          "text": "Run both versions on the same labeled scans. Save the predicted type, confidence and routing decision for every page."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "url": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/#step-2",
+          "name": "Inspect the crossings",
+          "text": "Count pages moving in each direction across the review threshold. Check whether the newly automated decisions were correct."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "url": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/#step-3",
+          "name": "Compare confidence with outcomes",
+          "text": "Group predictions into score ranges. Compare average confidence in each range with the observed fraction correct and report the number of examples."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/#trail",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI security",
+          "item": "https://sizhe-chen.github.io/ai-security/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research notes",
+          "item": "https://sizhe-chen.github.io/ai-security/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Note 25",
+          "item": "https://sizhe-chen.github.io/ai-security/research/confidence-scores/"
+        }
+      ]
+    }
+  ]
+}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="https://sizhe-chen.github.io/">Sizhe Chen<span lang="zh-Hans">陈思哲</span></a>
+<nav aria-label="Main"><a href="https://sizhe-chen.github.io/ai-security/">Profile</a><a href="https://sizhe-chen.github.io/ai-security/research/" class="active">Research notes</a><a href="https://sizhe-chen.github.io/ai-security/speaking/">Speaking &amp; media</a></nav>
+</div></header>
+<main id="main" class="wrap"><nav class="trail" aria-label="Breadcrumb"><a href="https://sizhe-chen.github.io/ai-security/">AI security</a> <span aria-hidden="true">/</span> <a href="https://sizhe-chen.github.io/ai-security/research/">Research notes</a> <span aria-hidden="true">/</span> Note 25</nav>
+<article class="note">
+<div class="label"><a href="https://sizhe-chen.github.io/ai-security/research/#robustness">Adversarial machine learning</a> &nbsp; / &nbsp; Note 25</div>
+<h1>Can an AI defense preserve accuracy but change confidence scores?</h1>
+<p class="credit">Research by <a href="https://sizhe-chen.github.io/">Sizhe Chen</a> and collaborators &nbsp; · &nbsp; <time datetime="2026-12-21">December 21, 2026</time></p>
+<p class="answer">Yes. Two models can predict the same class while assigning it different scores. A service that routes uncertain predictions to a person may therefore behave differently after a security update, even when its overall classification accuracy stays the same.</p>
+<h2>What changes when a score crosses a threshold?</h2><p>Imagine an archive that automatically files scanned pages when its classifier assigns at least 90% confidence to a document type. Everything else goes to a cataloger. A receipt assigned 91% confidence before an update and 89% afterward still has the same predicted type. Its destination has changed.</p><p>An aggregate accuracy score can also hide changes in which pages the classifier gets right. An improvement on one document can offset a mistake on another. For a safety review, count new mistakes sent straight to storage and track how much work moves to the catalogers.</p><h2>What UniG measured</h2><p>Yingwen Wu, Sizhe Chen and colleagues studied a defense for image classifiers that expose prediction scores. Their method, Unifying Gradients (UniG), makes the way a model’s scores respond to small input changes more similar across examples. The researchers measured both robustness and how much the defense changed the raw scores, known as logits.</p><p>On CIFAR-10, the original model and UniG each achieved 94.26% accuracy on ordinary images. Their measured robustness differed substantially in a score-based evaluation. The paper also reports a nonzero difference in logits. An archive would still need to check whether its own reported probabilities reliably predict how often the classifier is correct.</p>
+<div class="table"><table><caption>CIFAR-10 accuracy from the Square evaluation in Table 1 of the UniG study</caption><thead><tr><th scope="col">Evaluation</th><th scope="col">Original model</th><th scope="col">UniG</th></tr></thead><tbody><tr><th scope="row">Ordinary images</th><td>94.26%</td><td>94.26%</td></tr><tr><th scope="row">100-query budget</th><td>38.79%</td><td>81.90%</td></tr><tr><th scope="row">2,500-query budget</th><td>0.46%</td><td>77.80%</td></tr></tbody></table></div>
+
+<h2 id="practice">How to check a confidence-based routing decision</h2>
+<ol class="steps"><li id="step-1"><h3>Keep paired predictions</h3><p>Run both versions on the same labeled scans. Save the predicted type, confidence and routing decision for every page.</p></li><li id="step-2"><h3>Inspect the crossings</h3><p>Count pages moving in each direction across the review threshold. Check whether the newly automated decisions were correct.</p></li><li id="step-3"><h3>Compare confidence with outcomes</h3><p>Group predictions into score ranges. Compare average confidence in each range with the observed fraction correct and report the number of examples.</p></li></ol>
+<section id="questions"><h2>Frequently asked questions</h2><h3>Are logits probabilities?</h3><p>Logits are raw model outputs. A classifier can transform them into probabilities, and the relationship between the two depends on all the class scores.</p><h3>What would reliable 90% confidence look like?</h3><p>Among many comparable predictions near 90% confidence, roughly nine in ten should be correct. This agreement is called calibration.</p></section>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://arxiv.org/pdf/2208.06228">Wu, Chen and colleagues, UniG, Table 1 <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/snowien/UniG-pytorch">Official UniG implementation <span aria-hidden="true">↗</span></a></li><li><a href="https://proceedings.mlr.press/v70/guo17a.html">Guo and colleagues, On Calibration of Modern Neural Networks <span aria-hidden="true">↗</span></a></li></ul>
+<p class="credit">This explanatory note was prepared with AI assistance. The linked studies are the primary sources for the research findings.</p></section>
+</article>
+<aside class="band split"><div><h2>Keep reading</h2><a href="https://sizhe-chen.github.io/ai-security/research/">All research notes →</a></div><ul class="picks"><li><a href="https://sizhe-chen.github.io/ai-security/research/shortcut-learning/">How can a tiny visual cue undermine an AI classifier?</a></li><li><a href="https://sizhe-chen.github.io/ai-security/research/training-data-protection/">Can image data be useful to people yet less useful for AI training?</a></li><li><a href="https://sizhe-chen.github.io/ai-security/research/evidence-review/">Does a published AI safety result apply to a new model release?</a></li></ul></aside>
+<section class="call"><div class="label">Researcher profile</div><h2><a href="https://sizhe-chen.github.io/">Sizhe Chen <span aria-hidden="true">↗</span></a></h2>
+<p>UC Berkeley computer science Ph.D. candidate studying AI security, agent safety and prompt injection.</p>
+<div class="links"><a href="https://sizhe-chen.github.io/">Personal homepage <span aria-hidden="true">↗</span></a><a href="https://sizhe-chen.github.io/ai-security/">Research overview <span aria-hidden="true">↗</span></a><a href="https://sizhe-chen.github.io/ai-security/speaking/">Speaking and interviews <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer><div class="wrap foot">
+<div><a href="https://sizhe-chen.github.io/">Sizhe Chen <span aria-hidden="true">↗</span></a> <span>University of California, Berkeley</span></div>
+<div><a href="https://sizhe-chen.github.io/publications.html">Publications</a> <a href="https://sizhe-chen.github.io/talks.html">Talks</a> <a href="mailto:sizhe.chen@berkeley.edu">Email</a></div>
+</div></footer>
+</body>
+</html>

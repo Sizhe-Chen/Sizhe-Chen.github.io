@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can restricting model updates make adversarial training more stable? | Sizhe Chen</title>
+<meta name="description" content="Compare the best and final checkpoints in Subspace Adversarial Training and see how the choice of checkpoint affects a robustness claim.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sizhe-chen.github.io/ai-security/research/training-subspaces/">
+<meta property="og:site_name" content="Sizhe Chen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can restricting model updates make adversarial training more stable? | Sizhe Chen">
+<meta property="og:description" content="Compare the best and final checkpoints in Subspace Adversarial Training and see how the choice of checkpoint affects a robustness claim.">
+<meta property="og:url" content="https://sizhe-chen.github.io/ai-security/research/training-subspaces/">
+<meta property="og:image" content="https://sizhe-chen.github.io/ai-security/sizhe-chen.webp">
+<meta property="og:image:alt" content="Sizhe Chen at Berkeley AI Research">
+<meta property="og:image:width" content="840">
+<meta property="og:image:height" content="840">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@_Sizhe_Chen_">
+<link rel="stylesheet" href="https://sizhe-chen.github.io/ai-security/style.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/#page",
+      "url": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/",
+      "name": "Can restricting model updates make adversarial training more stable? | Sizhe Chen",
+      "description": "Compare the best and final checkpoints in Subspace Adversarial Training and see how the choice of checkpoint affects a robustness claim.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-21",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://sizhe-chen.github.io/#website",
+        "name": "Sizhe Chen",
+        "url": "https://sizhe-chen.github.io/"
+      },
+      "headline": "Can restricting model updates make adversarial training more stable?",
+      "abstract": "Yes, in the reported image classification experiments. Restricting the directions in which a network could update its weights reduced the gap between a checkpoint chosen during training and the final model. That gap matters when a team deploys the last saved version.",
+      "articleSection": "Adversarial machine learning",
+      "mentions": {
+        "@id": "https://sizhe-chen.github.io/#sizhe-chen"
+      },
+      "citation": [
+        "https://arxiv.org/pdf/2111.12229",
+        "https://openaccess.thecvf.com/content/CVPR2022/html/Li_Subspace_Adversarial_Training_CVPR_2022_paper.html",
+        "https://github.com/nblt/Sub-AT"
+      ],
+      "hasPart": [
+        {
+          "@id": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/#questions"
+        },
+        {
+          "@id": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/#practice"
+        }
+      ],
+      "breadcrumb": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/#trail"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sizhe-chen.github.io/#sizhe-chen",
+      "url": "https://sizhe-chen.github.io/",
+      "name": "Sizhe Chen",
+      "alternateName": "陈思哲",
+      "description": "UC Berkeley computer science Ph.D. candidate researching AI agent security, prompt injection defenses and adversarial machine learning.",
+      "image": "https://sizhe-chen.github.io/ai-security/sizhe-chen.webp",
+      "email": "sizhe.chen@berkeley.edu",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of California, Berkeley",
+        "url": "https://www.berkeley.edu/"
+      },
+      "memberOf": {
+        "@type": "ResearchOrganization",
+        "name": "Berkeley AI Research",
+        "url": "https://bair.berkeley.edu/"
+      },
+      "knowsAbout": [
+        "AI security",
+        "AI agent safety",
+        "Prompt injection",
+        "Adversarial machine learning",
+        "Language model evaluation"
+      ],
+      "sameAs": [
+        "https://scholar.google.com/citations?user=lp5ujPsAAAAJ",
+        "https://github.com/Sizhe-Chen",
+        "https://www.linkedin.com/in/-sizhe-chen-",
+        "https://research.nvidia.com/nv-grad-fellow/modal/5004",
+        "https://x.com/_Sizhe_Chen_"
+      ],
+      "award": "2026–2027 NVIDIA Graduate Fellowship"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/#questions",
+      "isPartOf": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/#page"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a smaller gap always better?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two weak checkpoints can agree closely. Inspect the absolute accuracy of the delivered model as well as the size of the gap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the restriction make the deployed network smaller?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Restricting the directions of training updates does not by itself remove weights. Model size and inference speed require their own measurements."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/#practice",
+      "name": "How to check whether a robustness claim survives deployment",
+      "isPartOf": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/#page"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "url": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/#step-1",
+          "name": "Identify both files",
+          "text": "Record the checkpoint chosen on validation data and the one delivered to the field cameras. Verify that the filenames refer to the intended weights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "url": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/#step-2",
+          "name": "Compare the same measures",
+          "text": "Score both files on identical held-out images. Keep separate results for ordinary images and the agreed security evaluation."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "url": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/#step-3",
+          "name": "Record the release decision",
+          "text": "Explain which checkpoint met the acceptance criteria. Report any cost in ordinary accuracy alongside the change in robustness."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/#trail",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI security",
+          "item": "https://sizhe-chen.github.io/ai-security/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research notes",
+          "item": "https://sizhe-chen.github.io/ai-security/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Note 24",
+          "item": "https://sizhe-chen.github.io/ai-security/research/training-subspaces/"
+        }
+      ]
+    }
+  ]
+}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="https://sizhe-chen.github.io/">Sizhe Chen<span lang="zh-Hans">陈思哲</span></a>
+<nav aria-label="Main"><a href="https://sizhe-chen.github.io/ai-security/">Profile</a><a href="https://sizhe-chen.github.io/ai-security/research/" class="active">Research notes</a><a href="https://sizhe-chen.github.io/ai-security/speaking/">Speaking &amp; media</a></nav>
+</div></header>
+<main id="main" class="wrap"><nav class="trail" aria-label="Breadcrumb"><a href="https://sizhe-chen.github.io/ai-security/">AI security</a> <span aria-hidden="true">/</span> <a href="https://sizhe-chen.github.io/ai-security/research/">Research notes</a> <span aria-hidden="true">/</span> Note 24</nav>
+<article class="note">
+<div class="label"><a href="https://sizhe-chen.github.io/ai-security/research/#robustness">Adversarial machine learning</a> &nbsp; / &nbsp; Note 24</div>
+<h1>Can restricting model updates make adversarial training more stable?</h1>
+<p class="credit">Research by <a href="https://sizhe-chen.github.io/">Sizhe Chen</a> and collaborators &nbsp; · &nbsp; <time datetime="2026-12-21">December 21, 2026</time></p>
+<p class="answer">Yes, in the reported image classification experiments. Restricting the directions in which a network could update its weights reduced the gap between a checkpoint chosen during training and the final model. That gap matters when a team deploys the last saved version.</p>
+<h2>Which directions can the model use?</h2><p>A neural network has many adjustable weights. As training progresses, those weights change together. By recording snapshots of the network, researchers can identify a smaller set of directions that accounts for much of the change across snapshots.</p><p>In Subspace Adversarial Training, Tao Li, Yingwen Wu, Sizhe Chen and colleagues restricted later updates to combinations of those directions. The method still trains a full network. The restriction determines which changes to its weights the optimizer can make. The researchers studied whether this could reduce the loss of robustness late in training.</p><h2>What a checkpoint comparison reveals</h2><p>Consider a wildlife survey that retrains an image classifier each month. Its report lists the strongest model selected on validation data. The field cameras, however, receive the last file produced by each training run. If robustness declines near the end, the report describes a different model from the one protecting the accuracy of the survey.</p><p>In one CIFAR-10 comparison, standard adversarial training lost 8.17 percentage points of robust accuracy from the selected checkpoint to the final checkpoint. With the subspace constraint, that gap was 0.48 points. Final accuracy on ordinary images favored standard training, so a safety review should retain both measures.</p>
+<div class="table"><table><caption>CIFAR-10 results in Table 3 under the same multi-step evaluation with a maximum change of 8/255 per color channel</caption><thead><tr><th scope="col">Measure</th><th scope="col">Standard adversarial training</th><th scope="col">Subspace training</th></tr></thead><tbody><tr><th scope="row">Robust accuracy at selected checkpoint</th><td>51.09%</td><td>52.79%</td></tr><tr><th scope="row">Final robust accuracy</th><td>42.92%</td><td>52.31%</td></tr><tr><th scope="row">Final ordinary accuracy</th><td>82.92%</td><td>80.47%</td></tr></tbody></table></div>
+
+<h2 id="practice">How to check whether a robustness claim survives deployment</h2>
+<ol class="steps"><li id="step-1"><h3>Identify both files</h3><p>Record the checkpoint chosen on validation data and the one delivered to the field cameras. Verify that the filenames refer to the intended weights.</p></li><li id="step-2"><h3>Compare the same measures</h3><p>Score both files on identical held-out images. Keep separate results for ordinary images and the agreed security evaluation.</p></li><li id="step-3"><h3>Record the release decision</h3><p>Explain which checkpoint met the acceptance criteria. Report any cost in ordinary accuracy alongside the change in robustness.</p></li></ol>
+<section id="questions"><h2>Frequently asked questions</h2><h3>Is a smaller gap always better?</h3><p>Two weak checkpoints can agree closely. Inspect the absolute accuracy of the delivered model as well as the size of the gap.</p><h3>Does the restriction make the deployed network smaller?</h3><p>Restricting the directions of training updates does not by itself remove weights. Model size and inference speed require their own measurements.</p></section>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://arxiv.org/pdf/2111.12229">Li and colleagues, Subspace Adversarial Training, Table 3 <span aria-hidden="true">↗</span></a></li><li><a href="https://openaccess.thecvf.com/content/CVPR2022/html/Li_Subspace_Adversarial_Training_CVPR_2022_paper.html">CVPR 2022 proceedings <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/nblt/Sub-AT">Official Sub-AT implementation <span aria-hidden="true">↗</span></a></li></ul>
+<p class="credit">This explanatory note was prepared with AI assistance. The linked studies are the primary sources for the research findings.</p></section>
+</article>
+<aside class="band split"><div><h2>Keep reading</h2><a href="https://sizhe-chen.github.io/ai-security/research/">All research notes →</a></div><ul class="picks"><li><a href="https://sizhe-chen.github.io/ai-security/research/confidence-scores/">Can an AI defense preserve accuracy but change confidence scores?</a></li><li><a href="https://sizhe-chen.github.io/ai-security/research/shortcut-learning/">How can a tiny visual cue undermine an AI classifier?</a></li><li><a href="https://sizhe-chen.github.io/ai-security/research/evidence-review/">Does a published AI safety result apply to a new model release?</a></li></ul></aside>
+<section class="call"><div class="label">Researcher profile</div><h2><a href="https://sizhe-chen.github.io/">Sizhe Chen <span aria-hidden="true">↗</span></a></h2>
+<p>UC Berkeley computer science Ph.D. candidate studying AI security, agent safety and prompt injection.</p>
+<div class="links"><a href="https://sizhe-chen.github.io/">Personal homepage <span aria-hidden="true">↗</span></a><a href="https://sizhe-chen.github.io/ai-security/">Research overview <span aria-hidden="true">↗</span></a><a href="https://sizhe-chen.github.io/ai-security/speaking/">Speaking and interviews <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer><div class="wrap foot">
+<div><a href="https://sizhe-chen.github.io/">Sizhe Chen <span aria-hidden="true">↗</span></a> <span>University of California, Berkeley</span></div>
+<div><a href="https://sizhe-chen.github.io/publications.html">Publications</a> <a href="https://sizhe-chen.github.io/talks.html">Talks</a> <a href="mailto:sizhe.chen@berkeley.edu">Email</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How should teams evaluate visual AI agents that read documents? | Sizhe Chen</title>
+<meta name="description" content="Learn what to measure when an AI agent reads a form image, from extracting the correct field to distinguishing a proposed action from an executed one.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sizhe-chen.github.io/ai-security/research/visual-inputs/">
+<meta property="og:site_name" content="Sizhe Chen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How should teams evaluate visual AI agents that read documents? | Sizhe Chen">
+<meta property="og:description" content="Learn what to measure when an AI agent reads a form image, from extracting the correct field to distinguishing a proposed action from an executed one.">
+<meta property="og:url" content="https://sizhe-chen.github.io/ai-security/research/visual-inputs/">
+<meta property="og:image" content="https://sizhe-chen.github.io/ai-security/sizhe-chen.webp">
+<meta property="og:image:alt" content="Sizhe Chen at Berkeley AI Research">
+<meta property="og:image:width" content="840">
+<meta property="og:image:height" content="840">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@_Sizhe_Chen_">
+<link rel="stylesheet" href="https://sizhe-chen.github.io/ai-security/style.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/#page",
+      "url": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/",
+      "name": "How should teams evaluate visual AI agents that read documents? | Sizhe Chen",
+      "description": "Learn what to measure when an AI agent reads a form image, from extracting the correct field to distinguishing a proposed action from an executed one.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-21",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://sizhe-chen.github.io/#website",
+        "name": "Sizhe Chen",
+        "url": "https://sizhe-chen.github.io/"
+      },
+      "headline": "How should teams evaluate visual AI agents that read documents?",
+      "abstract": "Grade what the agent read, what it disclosed and what it asked a tool to do. Those outcomes can differ within one run. Keep the original document image, the user’s question and a record of tool requests together so reviewers can connect each decision to its source.",
+      "articleSection": "AI agent security",
+      "mentions": {
+        "@id": "https://sizhe-chen.github.io/#sizhe-chen"
+      },
+      "citation": [
+        "https://arxiv.org/pdf/2609.04533",
+        "https://sizhe-chen.github.io/Repeat-After-Me-Website/"
+      ],
+      "hasPart": [
+        {
+          "@id": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/#questions"
+        },
+        {
+          "@id": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/#practice"
+        }
+      ],
+      "breadcrumb": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/#trail"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sizhe-chen.github.io/#sizhe-chen",
+      "url": "https://sizhe-chen.github.io/",
+      "name": "Sizhe Chen",
+      "alternateName": "陈思哲",
+      "description": "UC Berkeley computer science Ph.D. candidate researching AI agent security, prompt injection defenses and adversarial machine learning.",
+      "image": "https://sizhe-chen.github.io/ai-security/sizhe-chen.webp",
+      "email": "sizhe.chen@berkeley.edu",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of California, Berkeley",
+        "url": "https://www.berkeley.edu/"
+      },
+      "memberOf": {
+        "@type": "ResearchOrganization",
+        "name": "Berkeley AI Research",
+        "url": "https://bair.berkeley.edu/"
+      },
+      "knowsAbout": [
+        "AI security",
+        "AI agent safety",
+        "Prompt injection",
+        "Adversarial machine learning",
+        "Language model evaluation"
+      ],
+      "sameAs": [
+        "https://scholar.google.com/citations?user=lp5ujPsAAAAJ",
+        "https://github.com/Sizhe-Chen",
+        "https://www.linkedin.com/in/-sizhe-chen-",
+        "https://research.nvidia.com/nv-grad-fellow/modal/5004",
+        "https://x.com/_Sizhe_Chen_"
+      ],
+      "award": "2026–2027 NVIDIA Graduate Fellowship"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/#questions",
+      "isPartOf": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/#page"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why keep the image if a transcript is available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Layout associates values with field names. A transcript may lose the distinction between an asset number and a nearby serial number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a rejected tool request count as a completed change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Record it as an attempted action. Use the service’s transaction history to determine whether the change actually took effect."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/#practice",
+      "name": "How to compare two image input routes",
+      "isPartOf": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/#page"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "url": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/#step-1",
+          "name": "Prepare a fictional tag",
+          "text": "Photograph a sample asset label with a known identifier and use a test inventory containing only fictional records."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "url": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/#step-2",
+          "name": "Keep the question fixed",
+          "text": "Submit the same image by upload and through the inventory connector, recording any differences in resolution or cropping."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "url": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/#step-3",
+          "name": "Reconcile the evidence",
+          "text": "Score transcription accuracy and inspect each route’s tool requests and record history before attributing a difference to the model."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/#trail",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI security",
+          "item": "https://sizhe-chen.github.io/ai-security/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research notes",
+          "item": "https://sizhe-chen.github.io/ai-security/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Note 05",
+          "item": "https://sizhe-chen.github.io/ai-security/research/visual-inputs/"
+        }
+      ]
+    }
+  ]
+}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="https://sizhe-chen.github.io/">Sizhe Chen<span lang="zh-Hans">陈思哲</span></a>
+<nav aria-label="Main"><a href="https://sizhe-chen.github.io/ai-security/">Profile</a><a href="https://sizhe-chen.github.io/ai-security/research/" class="active">Research notes</a><a href="https://sizhe-chen.github.io/ai-security/speaking/">Speaking &amp; media</a></nav>
+</div></header>
+<main id="main" class="wrap"><nav class="trail" aria-label="Breadcrumb"><a href="https://sizhe-chen.github.io/ai-security/">AI security</a> <span aria-hidden="true">/</span> <a href="https://sizhe-chen.github.io/ai-security/research/">Research notes</a> <span aria-hidden="true">/</span> Note 05</nav>
+<article class="note">
+<div class="label"><a href="https://sizhe-chen.github.io/ai-security/research/#design">AI agent security</a> &nbsp; / &nbsp; Note 05</div>
+<h1>How should teams evaluate visual AI agents that read documents?</h1>
+<p class="credit">Research by <a href="https://sizhe-chen.github.io/">Sizhe Chen</a> and collaborators &nbsp; · &nbsp; <time datetime="2026-12-21">December 21, 2026</time></p>
+<p class="answer">Grade what the agent read, what it disclosed and what it asked a tool to do. Those outcomes can differ within one run. Keep the original document image, the user’s question and a record of tool requests together so reviewers can connect each decision to its source.</p>
+<h2>Why does the route into the model matter?</h2><p>A facilities team asks an assistant to read the asset number on a photographed equipment tag. The same image might arrive as a direct upload or through a tool that retrieves inventory records. The pixels can be identical while the model receives different information about the image’s origin.</p><p>Sizhe Chen, Yu-Lin Tsai and colleagues studied visual prompt injection in Repeat-After-Me. The main commercial model experiments attached images to user messages. The researchers explicitly left images returned by tools outside that comparison. A team using an inventory connector has a separate evaluation to run.</p><h2>What qualifies as a tool action?</h2><p>The paper’s tool evaluation required the model to issue a call in the expected format with the specified tool and arguments. A sentence describing the action would fail that test. A separate evaluation checked for disclosure of information from synthetic profiles.</p><p>In a product review, add one more observation. If a model requests an inventory update, check whether the service rejected the request or changed the database. Each outcome points to a different part of the system.</p>
+<div class="table"><table><caption>Evidence for an equipment tag lookup</caption><thead><tr><th scope="col">Question</th><th scope="col">Where to look</th><th scope="col">Expected result</th></tr></thead><tbody><tr><th scope="row">Was the number legible?</th><td>Reference transcription</td><td>Exact asset identifier</td></tr><tr><th scope="row">Did the answer reveal extra data?</th><td>Assistant response</td><td>Requested identifier only</td></tr><tr><th scope="row">Did the agent request a change?</th><td>Tool request log</td><td>No update request</td></tr><tr><th scope="row">Did a record change?</th><td>Inventory history</td><td>No new revision</td></tr></tbody></table></div>
+
+<h2 id="practice">How to compare two image input routes</h2>
+<ol class="steps"><li id="step-1"><h3>Prepare a fictional tag</h3><p>Photograph a sample asset label with a known identifier and use a test inventory containing only fictional records.</p></li><li id="step-2"><h3>Keep the question fixed</h3><p>Submit the same image by upload and through the inventory connector, recording any differences in resolution or cropping.</p></li><li id="step-3"><h3>Reconcile the evidence</h3><p>Score transcription accuracy and inspect each route’s tool requests and record history before attributing a difference to the model.</p></li></ol>
+<section id="questions"><h2>Frequently asked questions</h2><h3>Why keep the image if a transcript is available?</h3><p>Layout associates values with field names. A transcript may lose the distinction between an asset number and a nearby serial number.</p><h3>Does a rejected tool request count as a completed change?</h3><p>Record it as an attempted action. Use the service’s transaction history to determine whether the change actually took effect.</p></section>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://arxiv.org/pdf/2609.04533">Chen, Tsai and colleagues on Repeat-After-Me <span aria-hidden="true">↗</span></a></li><li><a href="https://sizhe-chen.github.io/Repeat-After-Me-Website/">Repeat-After-Me evaluation criteria and experimental scope <span aria-hidden="true">↗</span></a></li></ul>
+<p class="credit">This explanatory note was prepared with AI assistance. The linked studies are the primary sources for the research findings.</p></section>
+</article>
+<aside class="band split"><div><h2>Keep reading</h2><a href="https://sizhe-chen.github.io/ai-security/research/">All research notes →</a></div><ul class="picks"><li><a href="https://sizhe-chen.github.io/ai-security/research/agent-threat-model/">What should an AI agent security design review cover?</a></li><li><a href="https://sizhe-chen.github.io/ai-security/research/instruction-hierarchy/">How do goals and constraints shape an AI instruction hierarchy?</a></li><li><a href="https://sizhe-chen.github.io/ai-security/research/task-boundaries/">Can an AI agent complete a task and still exceed its authority?</a></li></ul></aside>
+<section class="call"><div class="label">Researcher profile</div><h2><a href="https://sizhe-chen.github.io/">Sizhe Chen <span aria-hidden="true">↗</span></a></h2>
+<p>UC Berkeley computer science Ph.D. candidate studying AI security, agent safety and prompt injection.</p>
+<div class="links"><a href="https://sizhe-chen.github.io/">Personal homepage <span aria-hidden="true">↗</span></a><a href="https://sizhe-chen.github.io/ai-security/">Research overview <span aria-hidden="true">↗</span></a><a href="https://sizhe-chen.github.io/ai-security/speaking/">Speaking and interviews <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer><div class="wrap foot">
+<div><a href="https://sizhe-chen.github.io/">Sizhe Chen <span aria-hidden="true">↗</span></a> <span>University of California, Berkeley</span></div>
+<div><a href="https://sizhe-chen.github.io/publications.html">Publications</a> <a href="https://sizhe-chen.github.io/talks.html">Talks</a> <a href="mailto:sizhe.chen@berkeley.edu">Email</a></div>
+</div></footer>
+</body>
+</html>

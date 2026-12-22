@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does a published AI safety result apply to a new model release? | Sizhe Chen</title>
+<meta name="description" content="Trace a security claim from a paper to an actual model download. The SecPO releases illustrate which details to verify before citing a benchmark result.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sizhe-chen.github.io/ai-security/research/evidence-review/">
+<meta property="og:site_name" content="Sizhe Chen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Does a published AI safety result apply to a new model release? | Sizhe Chen">
+<meta property="og:description" content="Trace a security claim from a paper to an actual model download. The SecPO releases illustrate which details to verify before citing a benchmark result.">
+<meta property="og:url" content="https://sizhe-chen.github.io/ai-security/research/evidence-review/">
+<meta property="og:image" content="https://sizhe-chen.github.io/ai-security/sizhe-chen.webp">
+<meta property="og:image:alt" content="Sizhe Chen at Berkeley AI Research">
+<meta property="og:image:width" content="840">
+<meta property="og:image:height" content="840">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@_Sizhe_Chen_">
+<link rel="stylesheet" href="https://sizhe-chen.github.io/ai-security/style.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/evidence-review/#page",
+      "url": "https://sizhe-chen.github.io/ai-security/research/evidence-review/",
+      "name": "Does a published AI safety result apply to a new model release? | Sizhe Chen",
+      "description": "Trace a security claim from a paper to an actual model download. The SecPO releases illustrate which details to verify before citing a benchmark result.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-21",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://sizhe-chen.github.io/#website",
+        "name": "Sizhe Chen",
+        "url": "https://sizhe-chen.github.io/"
+      },
+      "headline": "Does a published AI safety result apply to a new model release?",
+      "abstract": "Match the tested model, conversion, software and evaluation to the release you intend to use. A shared model name or precision is a starting point. The evidence for each claim belongs to the configuration that produced it.",
+      "articleSection": "Agent safety and evaluation",
+      "mentions": {
+        "@id": "https://sizhe-chen.github.io/#sizhe-chen"
+      },
+      "citation": [
+        "https://arxiv.org/html/2610.41998v1#S4.SS6",
+        "https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO-8Bit",
+        "https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO"
+      ],
+      "hasPart": [
+        {
+          "@id": "https://sizhe-chen.github.io/ai-security/research/evidence-review/#questions"
+        },
+        {
+          "@id": "https://sizhe-chen.github.io/ai-security/research/evidence-review/#practice"
+        }
+      ],
+      "breadcrumb": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/evidence-review/#trail"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sizhe-chen.github.io/#sizhe-chen",
+      "url": "https://sizhe-chen.github.io/",
+      "name": "Sizhe Chen",
+      "alternateName": "陈思哲",
+      "description": "UC Berkeley computer science Ph.D. candidate researching AI agent security, prompt injection defenses and adversarial machine learning.",
+      "image": "https://sizhe-chen.github.io/ai-security/sizhe-chen.webp",
+      "email": "sizhe.chen@berkeley.edu",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of California, Berkeley",
+        "url": "https://www.berkeley.edu/"
+      },
+      "memberOf": {
+        "@type": "ResearchOrganization",
+        "name": "Berkeley AI Research",
+        "url": "https://bair.berkeley.edu/"
+      },
+      "knowsAbout": [
+        "AI security",
+        "AI agent safety",
+        "Prompt injection",
+        "Adversarial machine learning",
+        "Language model evaluation"
+      ],
+      "sameAs": [
+        "https://scholar.google.com/citations?user=lp5ujPsAAAAJ",
+        "https://github.com/Sizhe-Chen",
+        "https://www.linkedin.com/in/-sizhe-chen-",
+        "https://research.nvidia.com/nv-grad-fellow/modal/5004",
+        "https://x.com/_Sizhe_Chen_"
+      ],
+      "award": "2026–2027 NVIDIA Graduate Fellowship"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/evidence-review/#questions",
+      "isPartOf": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/evidence-review/#page"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a different conversion imply worse safety?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The change could improve performance, leave it unchanged or reduce it. A matched evaluation can estimate the difference."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why keep the repository revision?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A model card can change as maintainers add tests or correct details. Recording the revision makes the evidence available to a later reviewer."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/evidence-review/#practice",
+      "name": "How to review a safety claim before citing it",
+      "isPartOf": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/evidence-review/#page"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "url": "https://sizhe-chen.github.io/ai-security/research/evidence-review/#step-1",
+          "name": "Identify the exact artifact",
+          "text": "Record the repository, revision, file format and serving software. Keep the name of the original checkpoint in a separate field."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "url": "https://sizhe-chen.github.io/ai-security/research/evidence-review/#step-2",
+          "name": "Locate the measured result",
+          "text": "Find the row or validation record supporting the proposed claim. Match the model, task, input handling and scoring method."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "url": "https://sizhe-chen.github.io/ai-security/research/evidence-review/#step-3",
+          "name": "Write a scoped conclusion",
+          "text": "State what the evidence establishes and list the changes that require testing. For the receipt reader, include its actual document formats and permissions."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/evidence-review/#trail",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI security",
+          "item": "https://sizhe-chen.github.io/ai-security/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research notes",
+          "item": "https://sizhe-chen.github.io/ai-security/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Note 10",
+          "item": "https://sizhe-chen.github.io/ai-security/research/evidence-review/"
+        }
+      ]
+    }
+  ]
+}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="https://sizhe-chen.github.io/">Sizhe Chen<span lang="zh-Hans">陈思哲</span></a>
+<nav aria-label="Main"><a href="https://sizhe-chen.github.io/ai-security/">Profile</a><a href="https://sizhe-chen.github.io/ai-security/research/" class="active">Research notes</a><a href="https://sizhe-chen.github.io/ai-security/speaking/">Speaking &amp; media</a></nav>
+</div></header>
+<main id="main" class="wrap"><nav class="trail" aria-label="Breadcrumb"><a href="https://sizhe-chen.github.io/ai-security/">AI security</a> <span aria-hidden="true">/</span> <a href="https://sizhe-chen.github.io/ai-security/research/">Research notes</a> <span aria-hidden="true">/</span> Note 10</nav>
+<article class="note">
+<div class="label"><a href="https://sizhe-chen.github.io/ai-security/research/#evidence">Agent safety and evaluation</a> &nbsp; / &nbsp; Note 10</div>
+<h1>Does a published AI safety result apply to a new model release?</h1>
+<p class="credit">Research by <a href="https://sizhe-chen.github.io/">Sizhe Chen</a> and collaborators &nbsp; · &nbsp; <time datetime="2026-12-21">December 21, 2026</time></p>
+<p class="answer">Match the tested model, conversion, software and evaluation to the release you intend to use. A shared model name or precision is a starting point. The evidence for each claim belongs to the configuration that produced it.</p>
+<h2>Two meanings of an eight-bit model</h2><p>Imagine a team choosing a model to read receipts on a workstation. A colleague finds a paper reporting no successful injections in two static tests. The team downloads an eight-bit checkpoint from the same research project. Can the team put those benchmark scores in its deployment review?</p><p>Table 8 of SecPO by Sizhe Chen and colleagues describes a Qwen3.6-27B conversion using the Q8_0 format in llama.cpp. The authors report zero observed successes against the defended model in the static AgentDojo and AgentDyn evaluations. Those tests address specific cases with that conversion.</p><h2>What the release actually establishes</h2><p>The separate Hugging Face release named Qwen3.6-27B-Instruct-SecPO-8Bit uses bitsandbytes INT8. Its model card records five successful checks after loading the saved weights in a fresh process. They include extracting a value from a report and recognizing a color in an image.</p><p>Those checks establish that the saved model handled five examples in the recorded environment. The card separately lists results for the original BF16 checkpoint. To support a benchmark claim about the downloaded INT8 files, the reviewer needs results from those files under the relevant conditions. The distinction matters even when the conversion started from the same weights.</p>
+<div class="table"><table><caption>Which evidence supports each statement about the release?</caption><thead><tr><th scope="col">Statement</th><th scope="col">Evidence to inspect</th><th scope="col">Scope</th></tr></thead><tbody><tr><th scope="row">The saved model loaded and answered five checks</th><td>INT8 validation record</td><td>Specific inference examples</td></tr><tr><th scope="row">The Q8_0 model resisted the tested static cases</th><td>Paper, Table 8</td><td>Two named benchmark suites</td></tr><tr><th scope="row">The downloaded model can handle this team’s receipts</th><td>Evaluation of the deployed system</td><td>Still needs testing</td></tr></tbody></table></div>
+
+<h2 id="practice">How to review a safety claim before citing it</h2>
+<ol class="steps"><li id="step-1"><h3>Identify the exact artifact</h3><p>Record the repository, revision, file format and serving software. Keep the name of the original checkpoint in a separate field.</p></li><li id="step-2"><h3>Locate the measured result</h3><p>Find the row or validation record supporting the proposed claim. Match the model, task, input handling and scoring method.</p></li><li id="step-3"><h3>Write a scoped conclusion</h3><p>State what the evidence establishes and list the changes that require testing. For the receipt reader, include its actual document formats and permissions.</p></li></ol>
+<section id="questions"><h2>Frequently asked questions</h2><h3>Does a different conversion imply worse safety?</h3><p>The change could improve performance, leave it unchanged or reduce it. A matched evaluation can estimate the difference.</p><h3>Why keep the repository revision?</h3><p>A model card can change as maintainers add tests or correct details. Recording the revision makes the evidence available to a later reviewer.</p></section>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://arxiv.org/html/2610.41998v1#S4.SS6">SecPO, Section 4.6 and Table 8 <span aria-hidden="true">↗</span></a></li><li><a href="https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO-8Bit">Released bitsandbytes INT8 checkpoint and validation notes <span aria-hidden="true">↗</span></a></li><li><a href="https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO">Original Qwen3.6-27B SecPO model card <span aria-hidden="true">↗</span></a></li></ul>
+<p class="credit">This explanatory note was prepared with AI assistance. The linked studies are the primary sources for the research findings.</p></section>
+</article>
+<aside class="band split"><div><h2>Keep reading</h2><a href="https://sizhe-chen.github.io/ai-security/research/">All research notes →</a></div><ul class="picks"><li><a href="https://sizhe-chen.github.io/ai-security/research/task-boundaries/">Can an AI agent complete a task and still exceed its authority?</a></li><li><a href="https://sizhe-chen.github.io/ai-security/research/reliable-judges/">How reliable are automated judges of AI agent behavior?</a></li><li><a href="https://sizhe-chen.github.io/ai-security/research/preference-learning/">How do preference pairs teach an AI assistant which task to follow?</a></li></ul></aside>
+<section class="call"><div class="label">Researcher profile</div><h2><a href="https://sizhe-chen.github.io/">Sizhe Chen <span aria-hidden="true">↗</span></a></h2>
+<p>UC Berkeley computer science Ph.D. candidate studying AI security, agent safety and prompt injection.</p>
+<div class="links"><a href="https://sizhe-chen.github.io/">Personal homepage <span aria-hidden="true">↗</span></a><a href="https://sizhe-chen.github.io/ai-security/">Research overview <span aria-hidden="true">↗</span></a><a href="https://sizhe-chen.github.io/ai-security/speaking/">Speaking and interviews <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer><div class="wrap foot">
+<div><a href="https://sizhe-chen.github.io/">Sizhe Chen <span aria-hidden="true">↗</span></a> <span>University of California, Berkeley</span></div>
+<div><a href="https://sizhe-chen.github.io/publications.html">Publications</a> <a href="https://sizhe-chen.github.io/talks.html">Talks</a> <a href="mailto:sizhe.chen@berkeley.edu">Email</a></div>
+</div></footer>
+</body>
+</html>

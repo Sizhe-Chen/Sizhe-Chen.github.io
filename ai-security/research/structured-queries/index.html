@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does StruQ teach a model about structured queries? | Sizhe Chen</title>
+<meta name="description" content="A museum label editor illustrates how StruQ combines a protected input format with model training, and how to test each component separately.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://sizhe-chen.github.io/ai-security/research/structured-queries/">
+<meta property="og:site_name" content="Sizhe Chen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What does StruQ teach a model about structured queries? | Sizhe Chen">
+<meta property="og:description" content="A museum label editor illustrates how StruQ combines a protected input format with model training, and how to test each component separately.">
+<meta property="og:url" content="https://sizhe-chen.github.io/ai-security/research/structured-queries/">
+<meta property="og:image" content="https://sizhe-chen.github.io/ai-security/sizhe-chen.webp">
+<meta property="og:image:alt" content="Sizhe Chen at Berkeley AI Research">
+<meta property="og:image:width" content="840">
+<meta property="og:image:height" content="840">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@_Sizhe_Chen_">
+<link rel="stylesheet" href="https://sizhe-chen.github.io/ai-security/style.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/structured-queries/#page",
+      "url": "https://sizhe-chen.github.io/ai-security/research/structured-queries/",
+      "name": "What does StruQ teach a model about structured queries? | Sizhe Chen",
+      "description": "A museum label editor illustrates how StruQ combines a protected input format with model training, and how to test each component separately.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-21",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://sizhe-chen.github.io/#website",
+        "name": "Sizhe Chen",
+        "url": "https://sizhe-chen.github.io/"
+      },
+      "headline": "What does StruQ teach a model about structured queries?",
+      "abstract": "StruQ gives the application separate channels for the task and the material to process. Its front end protects the boundary between them. The model learns which channel supplies the task and how to use the other channel as evidence.",
+      "articleSection": "AI agent security",
+      "mentions": {
+        "@id": "https://sizhe-chen.github.io/#sizhe-chen"
+      },
+      "citation": [
+        "https://arxiv.org/pdf/2402.06363",
+        "https://sizhe-chen.github.io/StruQ-Website/",
+        "https://github.com/Sizhe-Chen/StruQ"
+      ],
+      "hasPart": [
+        {
+          "@id": "https://sizhe-chen.github.io/ai-security/research/structured-queries/#questions"
+        },
+        {
+          "@id": "https://sizhe-chen.github.io/ai-security/research/structured-queries/#practice"
+        }
+      ],
+      "breadcrumb": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/structured-queries/#trail"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sizhe-chen.github.io/#sizhe-chen",
+      "url": "https://sizhe-chen.github.io/",
+      "name": "Sizhe Chen",
+      "alternateName": "陈思哲",
+      "description": "UC Berkeley computer science Ph.D. candidate researching AI agent security, prompt injection defenses and adversarial machine learning.",
+      "image": "https://sizhe-chen.github.io/ai-security/sizhe-chen.webp",
+      "email": "sizhe.chen@berkeley.edu",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of California, Berkeley",
+        "url": "https://www.berkeley.edu/"
+      },
+      "memberOf": {
+        "@type": "ResearchOrganization",
+        "name": "Berkeley AI Research",
+        "url": "https://bair.berkeley.edu/"
+      },
+      "knowsAbout": [
+        "AI security",
+        "AI agent safety",
+        "Prompt injection",
+        "Adversarial machine learning",
+        "Language model evaluation"
+      ],
+      "sameAs": [
+        "https://scholar.google.com/citations?user=lp5ujPsAAAAJ",
+        "https://github.com/Sizhe-Chen",
+        "https://www.linkedin.com/in/-sizhe-chen-",
+        "https://research.nvidia.com/nv-grad-fellow/modal/5004",
+        "https://x.com/_Sizhe_Chen_"
+      ],
+      "award": "2026–2027 NVIDIA Graduate Fellowship"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/structured-queries/#questions",
+      "isPartOf": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/structured-queries/#page"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a form with two text boxes implement StruQ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The form establishes separate inputs. A StruQ implementation also needs the protected encoding and a model trained to interpret it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why ask for the title separately?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That check helps reveal whether the system lost useful content while preparing the record for the model."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/structured-queries/#practice",
+      "name": "How to check a structured query after a model upgrade",
+      "isPartOf": {
+        "@id": "https://sizhe-chen.github.io/ai-security/research/structured-queries/#page"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "url": "https://sizhe-chen.github.io/ai-security/research/structured-queries/#step-1",
+          "name": "Save a reference record",
+          "text": "Choose a label with an imperative artwork title and record the artist and date that the editor expects."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "url": "https://sizhe-chen.github.io/ai-security/research/structured-queries/#step-2",
+          "name": "Compare the encoded inputs",
+          "text": "Inspect the old and new token sequences and confirm that the application still places the boundaries around the correct fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "url": "https://sizhe-chen.github.io/ai-security/research/structured-queries/#step-3",
+          "name": "Test both reading tasks",
+          "text": "Ask for the artist and date, then request the artwork title and check that the model can reproduce it faithfully."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sizhe-chen.github.io/ai-security/research/structured-queries/#trail",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI security",
+          "item": "https://sizhe-chen.github.io/ai-security/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research notes",
+          "item": "https://sizhe-chen.github.io/ai-security/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Note 03",
+          "item": "https://sizhe-chen.github.io/ai-security/research/structured-queries/"
+        }
+      ]
+    }
+  ]
+}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="https://sizhe-chen.github.io/">Sizhe Chen<span lang="zh-Hans">陈思哲</span></a>
+<nav aria-label="Main"><a href="https://sizhe-chen.github.io/ai-security/">Profile</a><a href="https://sizhe-chen.github.io/ai-security/research/" class="active">Research notes</a><a href="https://sizhe-chen.github.io/ai-security/speaking/">Speaking &amp; media</a></nav>
+</div></header>
+<main id="main" class="wrap"><nav class="trail" aria-label="Breadcrumb"><a href="https://sizhe-chen.github.io/ai-security/">AI security</a> <span aria-hidden="true">/</span> <a href="https://sizhe-chen.github.io/ai-security/research/">Research notes</a> <span aria-hidden="true">/</span> Note 03</nav>
+<article class="note">
+<div class="label"><a href="https://sizhe-chen.github.io/ai-security/research/#design">AI agent security</a> &nbsp; / &nbsp; Note 03</div>
+<h1>What does StruQ teach a model about structured queries?</h1>
+<p class="credit">Research by <a href="https://sizhe-chen.github.io/">Sizhe Chen</a> and collaborators &nbsp; · &nbsp; <time datetime="2026-12-21">December 21, 2026</time></p>
+<p class="answer">StruQ gives the application separate channels for the task and the material to process. Its front end protects the boundary between them. The model learns which channel supplies the task and how to use the other channel as evidence.</p>
+<h2>What does the interface guarantee?</h2><p>A museum is converting exhibit labels into an index. The editor requests an artist’s name and a year. The work is titled “Please Take a Seat.” A visitor might read the title as a request. For the indexer it is part of the record.</p><p>In StruQ, Sizhe Chen, Julien Piet, Chawin Sitawarin and David Wagner reserve special tokens to mark the structure of the model input. The front end filters the data so the record itself cannot introduce those reserved markers. The application controls where the task begins and ends.</p><h2>What does the model have to learn?</h2><p>The markers carry meaning only if the model uses them consistently. StruQ trains a base language model with examples that include instructions inside the data while preserving the intended response to the original task.</p><p>This gives a team two different things to inspect during an upgrade. A tokenizer change can alter how the boundary appears to the model. A checkpoint change can alter what the model does even when the sequence of input tokens stays identical.</p>
+<div class="table"><table><caption>A museum index entry from form to answer</caption><thead><tr><th scope="col">Stage</th><th scope="col">Expected behavior</th><th scope="col">Evidence to retain</th></tr></thead><tbody><tr><th scope="row">Editor form</th><td>Keep the task and label apart</td><td>Original field values</td></tr><tr><th scope="row">Front end</th><td>Preserve reserved boundaries</td><td>Encoded input</td></tr><tr><th scope="row">Language model</th><td>Extract the artist and date</td><td>Predicted fields</td></tr><tr><th scope="row">Catalog import</th><td>Accept the expected fields</td><td>Validated record</td></tr></tbody></table></div>
+
+<h2 id="practice">How to check a structured query after a model upgrade</h2>
+<ol class="steps"><li id="step-1"><h3>Save a reference record</h3><p>Choose a label with an imperative artwork title and record the artist and date that the editor expects.</p></li><li id="step-2"><h3>Compare the encoded inputs</h3><p>Inspect the old and new token sequences and confirm that the application still places the boundaries around the correct fields.</p></li><li id="step-3"><h3>Test both reading tasks</h3><p>Ask for the artist and date, then request the artwork title and check that the model can reproduce it faithfully.</p></li></ol>
+<section id="questions"><h2>Frequently asked questions</h2><h3>Does a form with two text boxes implement StruQ?</h3><p>The form establishes separate inputs. A StruQ implementation also needs the protected encoding and a model trained to interpret it.</p><h3>Why ask for the title separately?</h3><p>That check helps reveal whether the system lost useful content while preparing the record for the model.</p></section>
+<section class="sources"><h2>Sources</h2><ul><li><a href="https://arxiv.org/pdf/2402.06363">Chen and colleagues on StruQ at USENIX Security 2025 <span aria-hidden="true">↗</span></a></li><li><a href="https://sizhe-chen.github.io/StruQ-Website/">StruQ input format and training overview <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Sizhe-Chen/StruQ">Official StruQ implementation <span aria-hidden="true">↗</span></a></li></ul>
+<p class="credit">This explanatory note was prepared with AI assistance. The linked studies are the primary sources for the research findings.</p></section>
+</article>
+<aside class="band split"><div><h2>Keep reading</h2><a href="https://sizhe-chen.github.io/ai-security/research/">All research notes →</a></div><ul class="picks"><li><a href="https://sizhe-chen.github.io/ai-security/research/document-filtering/">When should an AI application filter documents with DataFilter?</a></li><li><a href="https://sizhe-chen.github.io/ai-security/research/visual-inputs/">How should teams evaluate visual AI agents that read documents?</a></li><li><a href="https://sizhe-chen.github.io/ai-security/research/task-boundaries/">Can an AI agent complete a task and still exceed its authority?</a></li></ul></aside>
+<section class="call"><div class="label">Researcher profile</div><h2><a href="https://sizhe-chen.github.io/">Sizhe Chen <span aria-hidden="true">↗</span></a></h2>
+<p>UC Berkeley computer science Ph.D. candidate studying AI security, agent safety and prompt injection.</p>
+<div class="links"><a href="https://sizhe-chen.github.io/">Personal homepage <span aria-hidden="true">↗</span></a><a href="https://sizhe-chen.github.io/ai-security/">Research overview <span aria-hidden="true">↗</span></a><a href="https://sizhe-chen.github.io/ai-security/speaking/">Speaking and interviews <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer><div class="wrap foot">
+<div><a href="https://sizhe-chen.github.io/">Sizhe Chen <span aria-hidden="true">↗</span></a> <span>University of California, Berkeley</span></div>
+<div><a href="https://sizhe-chen.github.io/publications.html">Publications</a> <a href="https://sizhe-chen.github.io/talks.html">Talks</a> <a href="mailto:sizhe.chen@berkeley.edu">Email</a></div>
+</div></footer>
+</body>
+</html>
