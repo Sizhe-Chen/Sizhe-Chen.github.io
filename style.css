@@ -92,12 +92,21 @@ button:focus-visible {
     margin-bottom: 60px;
 }
 
+.profile-identity {
+    --portrait-size: min(140px, 27vw);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: min(36px, 6vw);
+    margin-bottom: 30px;
+}
+
 .profile-img-frame {
-    width: 140px;
-    height: 140px;
+    width: var(--portrait-size);
+    height: var(--portrait-size);
+    flex-shrink: 0;
     border-radius: 50%;
     overflow: hidden;
-    margin: 0 auto 30px;
 }
 
 .profile-img {
@@ -110,11 +119,17 @@ button:focus-visible {
 }
 
 .profile h1 {
-    color: var(--primary-color);
-    font-size: 2.2em;
-    font-weight: 300;
-    letter-spacing: -0.5px;
-    margin-bottom: 20px;
+    margin: 0;
+    font-size: calc(var(--portrait-size) * 0.38);
+    line-height: calc(var(--portrait-size) / 2);
+    white-space: nowrap;
+}
+
+.profile h1 [lang="zh-Hans"] {
+    display: block;
+    font-size: 0.9em;
+    letter-spacing: 0.12em;
+    padding-inline-start: 0.12em;
 }
 
 .links,
@@ -430,15 +445,6 @@ footer {
 
     nav a {
         font-size: 0.82em;
-    }
-
-    .profile-img-frame {
-        width: 150px;
-        height: 150px;
-    }
-
-    .profile h1 {
-        font-size: 1.6em;
     }
 
     .profile .links {
