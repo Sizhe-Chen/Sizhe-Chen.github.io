@@ -114,41 +114,7 @@ button:focus-visible {
     font-size: 2.2em;
     font-weight: 300;
     letter-spacing: -0.5px;
-    margin-bottom: 12px;
-}
-
-.profile .title {
-    color: var(--secondary-color);
-    font-size: 1em;
-    font-weight: 300;
-    letter-spacing: 0.3px;
-    margin-bottom: 8px;
-}
-
-.profile .email {
-    color: var(--muted-color);
-    font-size: 0.9em;
-    font-weight: 300;
-    margin-bottom: 25px;
-}
-
-.profile-contact {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: baseline;
-    column-gap: 16px;
-    row-gap: 4px;
-    margin-bottom: 25px;
-}
-
-.profile .profile-contact p {
-    margin-bottom: 0;
-}
-
-.profile .email a {
-    color: inherit;
-    text-decoration: none;
+    margin-bottom: 20px;
 }
 
 .links,
@@ -159,6 +125,7 @@ button:focus-visible {
 }
 
 .profile .links {
+    flex-wrap: nowrap;
     justify-content: center;
     gap: 20px;
 }
@@ -499,6 +466,24 @@ footer {
 
     .student-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 580px) {
+    .profile .links {
+        justify-content: flex-start;
+        gap: 1vw;
+        margin-inline: -6px;
+        overflow-x: auto;
+    }
+
+    .profile .links a {
+        flex: 1 0 auto;
+        min-width: 24px;
+        padding: 7px 2px;
+        font-size: clamp(11px, 3.2vw, 13px);
+        letter-spacing: normal;
+        outline-offset: -2px;
     }
 }
 
